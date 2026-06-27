@@ -1,0 +1,491 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム｜こころばの森診療所</title>
+<!-- ファビコン -->
+<link rel="icon" type="image/x-icon" href="img/logo-icon.png">
+<!-- フォント -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New&family=Zen+Maru+Gothic&family=M+PLUS+1p:wght@100;300;400;500;700;800;900&family=M+PLUS+1:wght@100..900&display=swap" rel="stylesheet">
+<!-- FOT-筑紫A丸ゴシックのフォント -->
+<script>
+  (function(d) {
+    var config = {
+      kitId: 'efa6exg',
+      scriptTimeout: 3000,
+      async: true
+    },
+    h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+  })(document);
+</script>
+<!-- スタイルシート -->
+<link href="css/reset.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<!--jQuery本体-->
+<script src="js/jquery-1.11.2.min.js"></script>
+
+
+<!--ready関数-->
+<script>
+$(function(){
+
+});
+</script>
+
+</head>
+
+<body>
+    <main>
+<!-- ヘッダー -->
+        <header class="header">
+            <div class="header-inner">
+                <div class="header-main-row">
+                    <div class="logo-image">
+                        <a href="index.html">
+                            <img src="img/logo.png" alt="こころばの森診療所">
+                        </a>
+                    </div>
+
+                    <nav class="header-nav">
+                        <ul class="nav-list">
+                            <li class="nav-item"><a href="index.html">ホーム</a></li>
+                            <li class="nav-item"><a href="introduction/index.html">クリニック紹介</a></li>
+                            <li class="nav-item"><a href="information/index.html">診療案内</a></li>
+                            <li class="nav-item"><a href="first-examination/index.html">はじめての方へ</a></li>
+                            <li class="nav-item"><a href="question/index.html">よくあるご質問</a></li>
+                            <li class="nav-item"><a href="access/index.html">アクセス</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="header-contact">
+                        <div class="tel-icon-wrapper">
+                            <img src="img/tel-icon.png" alt="電話アイコン" class="tel-icon">
+                        </div>
+
+                        <div class="contact-text-group">
+                            <p class="reserve-p">
+                                ご予約は<span class="web-reserve-span">WEB予約</span>にて承っております。
+                            </p>
+                            <a href="tel:0928946530" class="tel-link">
+                                000-123-4567
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+<!-- トップビュー -->
+        <div class="top-view">
+            <div class="main-slider">
+                <div class="slide-item" style="background-image: url('img/doctor-and-patient.png');"></div>
+                <div class="slide-item" style="background-image: url('img/exterior-up-image.png');"></div>
+                <div class="slide-item" style="background-image: url('img/waiting-room-image.png');"></div>
+                <div class="slide-item" style="background-image: url('img/examination room-image.png');"></div>
+            </div>
+            <div class="illustration-container">
+                <img src="img/wave.png" alt="波模様" class="illustration-wave">
+                <img src="img/character-illustration.png" alt="森の中のベンチと女性のイラスト" class="illustration-character">
+            </div>
+            <div class="top-view-content">
+                <div class="main-copy-group">
+                    <h1 class="main-copy">
+                        相模原市の<br>
+                        「こころ」の居場所
+                    </h1>
+                    <p class="sub-lead">
+                        日々の生活の中で感じる小さなお悩みや<br>
+                        どこに相談していいか分からない心の不調に<br>
+                        私たちは優しく寄り添い、共に歩みます。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+<!-- お知らせセクション -->
+        <section class="info-section">
+            <div class="info-inner">
+                <h2 class="info-heading">必ずお読みください</h2>
+                <div class="info-decor"></div>
+                
+                <div class="info-container">
+                    <ul class="info-list">
+                        <li class="info-item">
+                            <span class="info-date">2025.11.18</span>
+                            <a href="#" class="info-title">予約された初診（初めて）の方へ</a>
+                        </li>
+                        <li class="info-item">
+                            <span class="info-date">2023.5.20</span>
+                            <a href="#" class="info-title">発熱している患者様へのお願い</a>
+                        </li>
+                        <li class="info-item">
+                            <span class="info-date">2022.10.20</span>
+                            <a href="#" class="info-title">予約変更・キャンセルに関する重要なお願い</a>
+                        </li>
+                    </ul>
+                </div>
+            </div> 
+
+            <div class="info-content-wrapper top-layout-container">
+                <div class="schedule-block">
+                    <section class="section schedule-area top-page-schedule">
+                        <h3 class="schedule-heading">診療時間【完全予約制】</h3>
+                        <div class="schedule-table-wrapper">
+                            <table class="schedule-table">
+                                <thead>
+                                    <tr>
+                                        <th class="time-header">診療時間</th>
+                                        <th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th><th>日</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="time-cell-am">9:00~13:00</td>
+                                        <td><span class="mark circle">〇</span></td>
+                                        <td><span class="mark circle">〇</span></td>
+                                        <td><span class="mark slash">／</span></td>
+                                        <td><span class="mark circle">〇</span></td>
+                                        <td><span class="mark circle">〇</span></td>
+                                        <td><span class="mark circle">〇</span></td>
+                                        <td><span class="mark slash">／</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="time-cell-pm">15:00~19:00</td>
+                                        <td><span class="mark circle">〇</span></td>
+                                        <td><span class="mark circle">〇</span></td>
+                                        <td><span class="mark slash">／</span></td>
+                                        <td><span class="mark circle">〇</span></td>
+                                        <td><span class="mark circle">〇</span></td>
+                                        <td><span class="mark slash">／</span></td>
+                                        <td><span class="mark slash">／</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="schedule-note">※ご予約のうえご来院ください。</p>
+                        <div class="first-time-button-area">
+                            <a href="#" class="btn-first-time">
+                                <img src="img/beginner-mark.png" alt="初心者マーク" class="beginner-icon-img">はじめての方はこちら
+                            </a>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="news-block">
+                    <h3 class="news-heading">お知らせ</h3>
+                    <ul class="news-list">
+                        <li class="news-item">
+                            <span class="news-date">2025.11.15</span>
+                            <a href="#" class="news-title">年末年始休診のお知らせ</a>
+                        </li>
+                        <li class="news-item">
+                            <span class="news-date">2025.10.03</span>
+                            <a href="#" class="news-title">再診のWeb問診について</a>
+                        </li>
+                        <li class="news-item">
+                            <span class="news-date">2025.9.30</span>
+                            <a href="#" class="news-title">カウンセリングについて</a>
+                        </li>
+                    </ul>
+                    <div class="button-area">
+                        <a href="#" class="btn-primary">一覧を見る</a>
+                    </div>
+                </div>
+            </div> 
+        </section>
+<!-- 語りかけセクション         -->
+        <section class="about-section">
+            <div class="about-inner">
+                <h2 class="about-heading">
+                    がんばるあなたに、<br>
+                    深呼吸できる毎日をお届けします。
+                </h2>
+                <div class="about-decor-left"></div>
+                <div class="about-decor-right"></div>
+                <p class="about-text">
+                    こころばの森診療所は、心が少し疲れてしまった方が、安心して立ち寄れる場所です。<br>
+                    私たちは、薬に頼りすぎず、丁寧なカウンセリングを通して、<br>
+                    あなたの「本来の心地よさ」を取り戻すお手伝いをしています。<br>
+                    日常生活の中で、ふと立ち止まりたくなったとき、どうぞお気軽にお越しください。<br>
+                    あなたのペースで、あなたらしい毎日を。心の回復と、あなたらしい日々への一歩を支えます。
+                </p>
+            </div>
+        </section>
+<!-- 症状セクション -->
+        <section class="symptoms-section">
+            <div class="symptoms-inner">
+                <h2 class="symptoms-heading">
+                    こんな症状はありませんか？
+                </h2>
+                <div class="symptoms-grid">  
+                    <div class="symptom-category body-symptoms">
+                        <h3 class="category-title">身体に出るこころの症状</h3>
+                        <div class="category-image">
+                            <img src="img/mental-icon1.png" alt="身体症状を抱える人のイラスト">
+                        </div>
+                        <ul class="symptom-list">
+                            <li>眠れない</li>
+                            <li>眠りが浅い</li>
+                            <li>疲れやすい</li>
+                            <li>体がだるい</li>
+                            <li>食欲がない</li>
+                            <li>食べ過ぎてしまう</li>
+                        </ul>
+                    </div> 
+                    <div class="symptom-category mood-symptoms">
+                        <h3 class="category-title">気分や意欲に出る症状</h3>
+                        <div class="category-image">
+                            <img src="img/mental-icon2.png" alt="気分が落ち込んでいる人のイラスト">
+                        </div>
+                        <ul class="symptom-list">
+                            <li>気分が落ち込む</li>
+                            <li>気分が浮き沈みが激しい</li>
+                            <li>イライラする</li>
+                            <li>元気がない</li>
+                            <li>意欲が出ない</li>
+                        </ul>
+                    </div>
+                    <div class="symptom-category social-symptoms">
+                        <h3 class="category-title">対人関係に出る症状</h3>
+                        <div class="category-image">
+                            <img src="img/mental-icon3.png" alt="人間関係で悩んでいる人のイラスト">
+                        </div>
+                        <ul class="symptom-list">
+                            <li>他人とうまくつきあうのが苦手</li>
+                            <li>人前に出るのが苦手</li>
+                            <li>親、子供、夫（妻）、恋人とうまくいかない</li>
+                            <li>周囲の空気を読むのが苦手</li>
+                        </ul>
+                    </div>
+                    <div class="symptom-category thought-symptoms">
+                        <h3 class="category-title">思考に出る症状</h3>
+                        <div class="category-image">
+                            <img src="img/mental-icon4.png" alt="考えがまとまらない人のイラスト">
+                        </div>
+                        <ul class="symptom-list">
+                            <li>考えがまとまらない</li>
+                            <li>物忘れが気になる</li>
+                            <li>不安が強い</li>
+                            <li>過去のつらいことを何度も思い出す</li>
+                            <li>人の視線が気になる</li>
+                            <li>静かな場所なのに声が聞こえてくる</li>
+                        </ul>
+                    </div>
+                    <div class="symptom-category action-symptoms">
+                        <h3 class="category-title">行動に出る症状</h3>
+                        <div class="category-image">
+                            <img src="img/mental-icon5.png" alt="行動に問題がある人のイラスト">
+                        </div>
+                        <ul class="symptom-list">
+                            <li>片付けができない</li>
+                            <li>段取りが悪い</li>
+                            <li>朝起きられない</li>
+                            <li>身だしなみに無頓着になる</li>
+                        </ul>
+                    </div>
+                    <div class="symptom-category other-symptoms">
+                        <h3 class="category-title">その他</h3>
+                        <div class="category-image">
+                            <img src="img/mental-icon6.png" alt="仕事に疲れた人のイラスト">
+                        </div>
+                        <ul class="symptom-list">
+                            <li>仕事に行きたくない</li>
+                            <li>育児や介護に疲れた</li>
+                            <li>障害年金・手帳・休職の診断書などの相談をしたい</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+<!-- 当院の特徴セクション -->
+        <section class="feature-section">
+            <div class="feature-inner">
+                <h2 class="feature-heading">
+                    当院の特徴
+                </h2>
+                <div class="feature-cards-container"> 
+                    <div class="feature-card">
+                        <div class="feature-number">1</div>
+                        <div class="feature-image">
+                            <img src="img/exterior-up-image.png" alt="駅近くのクリニックの建物外観">
+                        </div>
+                        <h3 class="feature-title">駅からも徒歩10分/完全予約制<br>通いやすい環境</h3>
+                        <p class="feature-description">
+                            駅近くで通いやすく、完全予約制でスムーズにご案内。静かな空間で、安心してお過ごしいただけます。
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-number">2</div>
+                        <div class="feature-image">
+                            <img src="img/consultation-image.png" alt="専門家によるカウンセリング風景">
+                        </div>
+                        <h3 class="feature-title">経験豊富な専門家による<br>丁寧なカウンセリングと診療</h3>
+                        <p class="feature-description">
+                            経験豊富な専門医がじっくりとお話をうかがい、お薬に頼りすぎず、その方に合った治療をご提案します。
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-number">3</div>
+                        <div class="feature-image">
+                            <img src="img/doctors.png" alt="安心感のある医師と患者の様子">
+                        </div>
+                        <h3 class="feature-title">安心して相談できる関係づくり<br>少人数制の医療体制</h3>
+                        <p class="feature-description">
+                            少人数制だからこそ、顔の見える関係を大切に。話しやすく、安心して相談できる環境を整えています。
+                        </p>
+                    </div>
+                </div>
+                <div class="button-area">
+                    <a href="introduction/index.html" class="btn-primary">クリニックの特徴を詳しく</a>
+                </div>
+            </div>
+        </section>
+<!-- 院長の挨拶 -->
+        <section class="greeting-section">
+            <div class="greeting-inner">
+                <h2 class="greeting-heading">院長あいさつ</h2>
+                <div class="greeting-content"> 
+                    <div class="director-photo">
+                        <img src="img/doctor.png" alt="院長の写真">
+                        <p class="doctor-name">院長　行田 光秀</p> </div>
+                    <div class="greeting-text-area">
+                        <h3 class="message-title">
+                            心の痛みに寄り添い、共に歩む医療を目指して。
+                        </h3>
+                        <p class="message">
+                            「こころばの森診療所」は、
+                            心の不調に悩む方が安心して訪れられる場所として。
+                            静かな街の一角に開院いたしました。
+                            「こころば」とは、“心の奥にある繊細な想い”を意味する言葉です。
+                            誰にも言えない気持ちや言葉にならない不安を。
+                            そっと受けとめられる場所でありたいという願いを込めました。
+                            精神科医としてのこれまでの経験を活かし。
+                            患者様一人ひとりの声に丁寧に耳を傾け、共に歩む診療を大切にしています。
+                            日々での小さな違和感から深い悩みまで、どうぞ安心してご相談ください。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+<!-- 概要セクション -->
+        <section id="overview" class="access-section">
+            <div class="access-inner">
+                <div class="clinic-info-container">
+                    <div class="clinic-info-details">
+                        <div class="overview-logo-info">
+                            <div class="clinic-logo-image">
+                                <a href="index.html">
+                                    <img src="img/logo.png" alt="こころばの森診療所のロゴ">
+                                </a>
+                            </div>
+                        </div>
+                        <dl class="info-list">
+                            <dt>診療科目</dt>
+                            <dd>心療内科、精神科</dd>
+                            <dt>所在地</dt>
+                            <dd>〒123-4567<br>神奈川県稲ノ市南が丘1-2-3<br>南が丘メディカルビル 3F</dd>  
+                            <dt>駐車場</dt>
+                            <dd>6台完備</dd>
+                            <dt>診療時間</dt>
+                            <dd>9:00〜13:00 / 15:00〜19:00</dd>
+                            <dt>休診日</dt>
+                            <dd>水曜日・土曜日午後・日曜日</dd>
+                        </dl> 
+                    </div>
+                    <div class="clinic-visuals">
+                        <div class="map-container">
+                            <img src="img/map-image.png" alt="クリニック周辺の地図">
+                        </div>
+                        <div class="building-photo">
+                            <img src="img/exterior-image.png" alt="クリニックの外観写真">
+                        </div>
+                    </div>
+                </div>
+                <div class="button-area">
+                            <a href="access/index.html" class="btn-primary">アクセス・詳細を見る</a>
+                </div>
+            </div>
+        </section>
+<!-- 追従バナー -->
+        <div class="fixed-reservation-container is-hidden">
+            <a href="reservation/index.html" class="reservation-link-block">
+                <div class="reservation-main-circle">
+                    <img src="img/calendar-icon.png" alt="カレンダー" class="res-calendar-img">
+                    <div class="res-text-group">
+                        <span class="res-text-large">WEB予約</span>は<br>
+                        <span class="res-text-medium">こちらから
+                    </div>
+                </div>
+                <div class="reservation-sub-circle">
+                    <p>24時間<br>受付中</p>
+                </div>
+            </a>
+        </div>
+<!-- Page TOP -->
+        <div id="page-top" class="is-hidden">
+            <a href="#" id="back-to-top-button">
+                <img src="img/page-top-tree.png" alt="Page top">
+            </a>
+        </div>
+<!-- フッター -->
+        <footer class="footer">
+            <div class="footer-inner">                
+                <nav class="footer-nav">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="index.html">ホーム</a></li>
+                        <li class="nav-item"><a href="introduction/index.html">クリニック紹介</a></li>
+                        <li class="nav-item"><a href="information/index.html">診療案内</a></li>
+                        <li class="nav-item"><a href="first-examination/index.html">はじめての方へ</a></li>
+                        <li class="nav-item"><a href="question/index.html">よくあるご質問</a></li>
+                        <li class="nav-item"><a href="access/index.html">アクセス</a></li>
+                    </ul>
+                </nav>
+                
+                <p class="copyright">
+                    © 2025 こころばの森診療所
+                </p>
+            </div>
+        </footer>
+    </main>
+<!-- ヘッダーの動きのJavaScript -->
+        <script>
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            // 100px以上スクロールしたらクラスを付与
+            if (window.scrollY > 100) {
+                header.classList.add('is-scrolled');
+            } else {
+                header.classList.remove('is-scrolled');
+            }
+        });
+        </script>
+<!-- 追従バナーがスクロール時に出現する動きのJavaScript -->
+        <script>
+        window.addEventListener('scroll', function() {
+            const reservationBanner = document.querySelector('.fixed-reservation-container');
+            const pageTopButton = document.querySelector('#page-top');
+            
+            // スクロール量が 300px を超えたら表示（数値は適宜調整してください）
+            if (window.scrollY > 300) {
+                reservationBanner.classList.remove('is-hidden');
+                pageTopButton.classList.remove('is-hidden');
+            } else {
+                reservationBanner.classList.add('is-hidden');
+                pageTopButton.classList.add('is-hidden');
+            }
+        });
+        $(function(){
+            // ページトップへスムーススクロール
+            $('#back-to-top-button').click(function () {
+                $('body,html').animate({
+                    scrollTop: 0
+                }, 500); // 0.5秒かけてトップへ戻る
+                return false; // aタグのデフォルト動作（パッと切り替わる動き）を無効化
+            });
+        });
+        </script>
+</body>
+
+</html>

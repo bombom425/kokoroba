@@ -1,0 +1,2400 @@
+@charset "utf-8";
+/* CSS Document */
+
+html, body {
+	height: 100%; 
+	margin: 0;
+	padding: 0;
+}
+.main {
+	min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 0;
+}
+:root {
+    --header-px: 100px; 
+}
+
+/* =========== */
+/* ヘッダー */
+/* =========== */
+.header {
+	position: fixed; /* 画面上部に固定 */
+	top: 0;
+	left: 0;
+	width: 100%;
+	z-index: 1000; 
+	background-color: rgba(255, 255, 255, 0.85); 
+	backdrop-filter: blur(10px); 
+	font-family: "fot-tsukuardgothic-std", sans-serif;
+	font-weight: 700;
+	padding: 1.25rem 0;
+	transition: all 0.4s ease;
+}
+
+.header-inner {
+	max-width: 87.5rem; 
+	margin: 0 auto;
+	/* 画面幅が狭まったときは左右余白を自動で「1rem」まで絞り、見切れを防ぐ */
+	padding: 0 min(2rem, 1.5vw); 
+}
+
+.header-main-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	/* 要素間の余白も画面幅に合わせて最小10pxまでフレキシブルに縮める */
+	gap: min(2rem, 1.5vw); 
+}
+
+.logo-image {
+	flex-shrink: 0; /* ロゴが絶対に潰れないように固定 */
+}
+
+.logo-image img {
+	width: auto;      
+	height: min(60px, 5.5vw); /* 画面幅に応じて滑らかに縮小 */
+	display: block;
+}
+
+.header-nav {
+	margin: 0; 
+	display: flex;
+	justify-content: center;
+	/* flex: 1 から変更。ナビが広がりすぎて両サイドを押し出さないように幅を自動調整 */
+	flex: 0 1 auto; 
+	min-width: 0; /* 子要素のはみ出しを防ぐモダンブラウザ用のおまじない */
+}
+
+.nav-list {
+	display: flex;
+	/* ナビ同士の間隔を画面幅に合わせて狭める（最小10px） */
+	gap: min(1.5rem, 1.2vw); 
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.nav-item a {
+	/* 文字サイズを画面幅に合わせて滑らかに縮小（最小12px〜最大16px程度） */
+	font-size: clamp(0.75rem, 1.1vw, 1rem); 
+	font-weight: 700;
+	color: #6A5A50;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.nav-item a:hover {
+	color: #EAA32A; 
+	opacity: 0.8;
+}
+
+.header-contact {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0; /* 右側の電話番号エリアが絶対に画面外に潰れないように死守 */
+}
+
+.tel-icon-wrapper {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: min(3.5rem, 4vw); 
+	height: min(3.5rem, 4vw);
+	background-image: url('../img/circular.png');
+	background-size: cover;    
+	background-position: center;
+	background-repeat: no-repeat;
+	margin-right: min(1rem, 1vw); /* 余白もフレキシブルに */
+	flex-shrink: 0;
+}
+
+.tel-icon {
+	width: 40%; 
+	height: auto;
+}
+
+.contact-text-group {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.reserve-p {
+	/* 画面幅に合わせてフォントサイズを縮小 */
+	font-size: clamp(0.7rem, 0.9vw, 0.9rem);
+	color: #6A5A50; 
+	margin: 0 0 2px 0; 
+	line-height: 1.2;
+	letter-spacing: 0.05em;
+	white-space: nowrap;
+}
+
+.web-reserve-span {
+	color: #5D7038;
+}
+
+.tel-link {
+	/* 電話番号のサイズを滑らかに縮小（最小20px〜最大30px） */
+	font-size: clamp(1.25rem, 2vw, 1.875rem); 
+	font-weight: 700;
+	color: #EAA32A; 
+	text-decoration: none;
+	line-height: 1; 
+	letter-spacing: 0.05em;
+	white-space: nowrap;
+}
+
+/* スクロール時 */
+.header.is-scrolled {
+	background-color: rgba(255, 255, 255, 1); 
+	padding: 1rem 0; 
+}
+
+.header.is-scrolled .logo-image,
+.header.is-scrolled .header-contact {
+	opacity: 0;
+	visibility: hidden;
+	width: 0;
+	height: 0;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	pointer-events: none; 
+	transition: all 0.3s ease;
+}
+
+.header.is-scrolled .header-main-row {
+	justify-content: center;
+	gap: 0;
+	min-height: 60px;
+}
+
+/* =================================================== */
+/* 【レスポンシブ対応】タブレット〜スマホ（1024px以下） */
+/* =================================================== */
+@media screen and (max-width: 1024px) {
+	.header {
+		padding: 0.75rem 0;
+	}
+	
+	.header-nav,
+	.header-contact {
+		display: none; /* スマホ・タブレット時はハンバーガーメニュー等に切り替えるため非表示 */
+	}
+	
+	.header-main-row {
+		justify-content: space-between;
+		gap: 0;
+	}
+	
+	.logo-image img {
+		height: 45px; 
+	}
+	
+	.header.is-scrolled {
+		padding: 0.75rem 0;
+	}
+	.header.is-scrolled .logo-image {
+		opacity: 1;
+		visibility: visible;
+		width: auto;
+		height: auto;
+		pointer-events: auto;
+	}
+}
+
+/* ============================ */
+/* トップビュー */
+/* ============================ */
+.top-view {
+    background-color: #f9f9f9;
+    margin-top: 0; 
+    height: 900px; 
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+.main-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; 
+}
+.slide-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0; 
+    animation: sliderAnime 16s infinite; 
+}
+.slide-item:nth-child(1) { animation-delay: 0s; }
+.slide-item:nth-child(2) { animation-delay: 4s; }
+.slide-item:nth-child(3) { animation-delay: 8s; }
+.slide-item:nth-child(4) { animation-delay: 12s; }
+/* フェード＆ズームのアニメーション */
+@keyframes sliderAnime {
+    0% {
+        opacity: 0;
+        transform: scale(1);
+    }
+    10% {
+        opacity: 1;
+    }
+    30% {
+        opacity: 1;
+    }
+    40% {
+        opacity: 0;
+        transform: scale(1.1); /* ゆっくり拡大 */
+    }
+    100% {
+        opacity: 0;
+    }
+}
+.illustration-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    z-index: 10;
+}
+.illustration-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: 5;
+    vertical-align: bottom;
+    pointer-events: none; 
+}
+.illustration-character {
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    max-width: 1200px;
+    max-height: 50%; 
+    height: auto;
+    object-fit: contain;
+    margin-bottom: -5px;
+}
+.top-view-content {
+    position: relative;
+    z-index: 25; /* イラスト(10)より手前に出す場合。背面にしたい場合は 5 に設定 */
+    max-width: 87.5rem; /* ヘッダーの幅と合わせる */
+    margin: 0 auto;
+    padding: 0 4rem; /* 左右の余白 */
+    width: 100%;
+    /* 少し上に持ち上げる調整（イラストとのバランス） */
+    transform: translateY(-40px);
+}
+.main-copy-group {
+    color: #fff;
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-weight: normal;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 0, 0, 0.2);
+}
+.main-copy {
+    font-size: 2rem; 
+    letter-spacing: 0.12em; /* 広めの字間でゆとりを出す */
+    line-height: 1.3;
+    margin-bottom: 2.5rem;
+}
+.sub-lead {
+    font-size: 1.125rem; 
+    line-height: 2.2; /* 行間をたっぷり取って読みやすく */
+    letter-spacing: 0.1em;
+    margin-bottom: 3.5rem;
+    opacity: 1; 
+}
+/* スマホ対応 */
+@media (max-width: 768px) {
+    :root {
+        --header-px: 70px; /* スマホ用ヘッダー高さ */
+    }
+    .illustration-character {
+        width: 130%; /* スマホでは少しはみ出すくらいがバランスが良い */
+        max-width: none;
+        max-height: 45%; /* 縦幅をさらに抑えて背景を見せる */
+    }
+    .top-view-content {
+        padding: 0 1.5rem;
+        transform: translateY(-80px);
+        text-align: center;
+    }
+    .main-copy {
+        /* スマホで見やすいサイズに調整 */
+        font-size: 1.8rem; 
+        letter-spacing: 0.08em;
+        margin-bottom: 1.5rem;
+        line-height: 1.4;
+    }
+    .sub-lead {
+        /* 文字を小さくし、改行が崩れないように調整 */
+        font-size: 0.95rem; 
+        line-height: 1.8;
+        margin-bottom: 2rem;
+        /* スマホで<br>が邪魔になる場合は、ここで非表示にすることも可能です */
+    }
+    /* スマホでリード文の改行を解除したい場合（オプション） */
+    .sub-lead br {
+        display: none;
+    }
+}
+
+/* =================*/
+/* お知らせセクション 
+/* ================= */
+.info-section {
+	background-color: #ffffff; 
+	width: 100%;
+	margin-top: 12.5rem; 
+}
+.info-inner {
+	max-width: 62.5rem; /* 1000px */
+	margin: 0 auto;
+	padding: 0 3.125rem; /* 左右 50px */
+	position: relative; 
+	text-align: center;
+}
+/* --- 見出し --- */
+.info-heading {
+	font-size: 1.75rem; 
+	font-weight: 700;
+	color: #EAA32A; 
+	font-family: "fot-tsukuardgothic-std", sans-serif;
+	display: inline-block; 
+	padding: 0; /* 四角背景がないためpaddingをリセット */
+	position: relative;
+	z-index: 10;
+	
+	/* ★修正点1: 見出しの配置と背景を白に設定（枠線をカットするため） */
+	color: #EAA32A; /* 文字色はオレンジ */
+	background-color: #ffffff; /* 枠線の上で背景が透けないように白を設定 */
+	
+	/* 枠線と重ならないように、paddingで背景の「切れ込み」を作る */
+	padding: 0 1rem; 
+	margin: 0; 
+	
+	/* 枠線の上に配置するための最終調整 */
+	transform: translateY(0); /* 自身の高さの半分を上に移動（重要） */
+}
+/* --- 飾り画像（鳥と花）の配置 --- */
+.info-decor {
+	width: 15rem;
+	height: 12.5rem;
+	background-image: url('../img/BirdFlower-deco.png');
+	background-size: contain;
+	background-repeat: no-repeat;
+	position: absolute;
+	top: -8.125rem;
+	right: -3.125rem;
+}
+/* --- 必ずお読みくださいの枠線コンテナ --- */
+.info-container {
+	border: 0.1875rem solid #EAA32A; /* 3px */
+	border-radius: 0.75rem; /* 12px */
+	padding: 3rem 2rem; 
+	text-align: left;
+	/* ★修正点3: 見出しを配置した分だけ上にずらす */
+	margin-top: -1.75rem; /* 見出しの高さの約半分ほど上にずらす */
+}
+.info-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+.info-item {
+	display: flex;
+	align-items: flex-start;
+	padding: 0.75rem 0;
+}
+.info-date {
+	font-size: 1.125rem;
+	font-weight: 700;
+	color: #EAA32A;
+	font-family: "fot-tsukuardgothic-std", sans-serif;
+	flex-shrink: 0;
+	width: 7rem; 
+	margin-right: 1.5rem;
+}
+.info-title {
+	font-size: 1.125rem;
+	font-weight: 700;
+	color: #6A5A50;
+	font-family: "fot-tsukuardgothic-std", sans-serif;
+	text-decoration: underline;
+	padding-bottom: 0.125rem;
+	line-height: 1.6;
+	flex-grow: 1;
+}
+
+.info-title:hover {
+	color: #EAA32A;
+}
+/* ================================= */
+/* 診療時間・お知らせのレイアウト調整 */
+/* ================================= */
+.info-content-wrapper.top-layout-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 5%; 
+    margin: 5rem auto; 
+    max-width: 1100px;
+    padding: 0 20px;
+}
+.schedule-block {
+    flex: 0 1 60%; 
+}
+.news-block {
+    flex: 0 1 45%;
+    max-width: 350px; 
+}
+.schedule-heading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem; 
+    margin-bottom: 2rem;
+    color: #6A5A50;
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+.news-heading {
+    display: flex;
+    justify-content: flex-start; 
+    align-items: center;        
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    color: #6A5A50;
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    /* border-bottom: 2px solid #EAA32A;  */
+    padding-bottom: 0.5rem;
+}
+.schedule-heading::before,
+.news-heading::before {
+    content: "";
+    display: inline-block;
+    width: 2.5rem;
+    height: 2.5rem;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    flex-shrink: 0;
+}
+.schedule-heading::before {
+    background-image: url('../img/bird-icon.png'); 
+    line-height: 1em;
+}
+.news-heading::before {
+    background-image: url('../img/bird-icon.png'); 
+    line-height: 1em;
+}
+.top-page-schedule .schedule-table-wrapper {
+    background-color: #fff;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+}
+.top-page-schedule .schedule-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+.top-page-schedule .schedule-table thead {
+    background-image: url('../img/orange.png');
+    background-size: cover; /* 横いっぱいに広げる */
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.top-page-schedule .schedule-table thead th {
+    background: transparent;
+    color: #fff;
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-weight: 700;
+    padding: 0.7rem 0.2rem;
+    text-align: center;
+    font-size: 1rem;
+    border: none;
+}
+.top-page-schedule .time-cell-am,
+.top-page-schedule .time-cell-pm {
+    background-color: #FCF9F2; 
+    color: #6A5A50;
+    font-weight: 700;
+    width: 25%;
+}
+.top-page-schedule .schedule-table td {
+    padding: 0.8rem 0.2rem;
+    /* border: 1px solid #eee; */
+    vertical-align: middle;
+    text-align: center;
+}
+
+/* 曜日列の幅固定（時間の35%以外を均等に） */
+.top-page-schedule .schedule-table th:not(.time-header),
+.top-page-schedule .schedule-table td:not([class*="time-cell"]) {
+    width: 10.71%; /* (100-35)/7 */
+}
+
+/* 最後の行の線も表示（Web予約ページに合わせる） */
+.top-page-schedule .schedule-table tbody tr:last-child td {
+    /* border-bottom: 1px solid #eee; */
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+}
+
+/* マークのスタイル */
+.top-page-schedule .mark.circle {
+    color: #EAA32A;
+    font-weight: 700;
+}
+.top-page-schedule .mark.slash {
+    color: #999;
+}
+
+.schedule-note {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #6A5A50;
+}
+/* ボタン本体：オレンジの枠 */
+.btn-first-time {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.875rem; 
+    width: 320px; 
+    height: 70px;
+    border: 3px solid #EAA32A;
+    border-radius: 0.625rem; 
+    color: #6A5A50;
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin-top: 2.5rem;
+}
+.beginner-icon-img {
+    width: 20px; 
+    height: auto;
+    display: block;
+    flex-shrink: 0; /* 縮まないように固定 */
+}
+.btn-first-time:hover {
+    opacity: 0.6;
+}
+/* ホバー時にアイコンの色を維持したい場合 */
+.btn-first-time:hover .beginner-icon {
+    filter: brightness(1.1);
+}
+
+/* 4. お知らせリスト（日付を上、点線を横いっぱい） */
+.news-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.news-item {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 1rem; 
+}
+.news-date {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #EAA32A;
+    margin-bottom: 0.3rem;
+}
+
+.news-title {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #6A5A50;
+    text-decoration: none;
+    line-height: 1.5;
+}
+
+.news-block .button-area {
+    text-align: left;
+}
+
+/* .btn-primary {
+    display: inline-block;
+    background-color: #EAA32A;
+    color: #fff;
+    padding: 0.75rem 2.5rem;
+    margin-top: 2rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+} */
+.btn-primary {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center; 
+    position: relative;
+    border: 3px solid #EAA32A;
+    border-radius: 2rem; 
+    color: #6A5A50;
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    padding: 0.75rem 3.5rem 0.75rem 2.5rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin-top: 2rem;
+}
+.btn-primary::after {
+    content: "";
+    position: absolute;
+    right: 1.5rem; 
+    width: 20px;  
+    height: 20px;
+    background-image: url('../img/button-icon.png'); 
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    
+    /* アニメーションの設定 */
+    transition: transform 0.3s ease, right 0.3s ease;
+}
+.btn-primary:hover {
+    background-color: rgba(234, 163, 42, 0.05); /* ほんのり背景色をつける（お好みで） */
+    border-color: #EAA32A;
+    color: #EAA32A; /* 文字色をオレンジに */
+}
+/* ホバー時にアイコンを右にスライドさせる */
+.btn-primary:hover::after {
+    transform: translateX(8px); /* 右に8pxスライド */
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 1024px) {
+    .info-content-wrapper.top-layout-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .schedule-block, .news-block {
+        width: 100%;
+    }
+    .top-page-schedule .schedule-table {
+        table-layout: auto; /* スマホでは画面に収まるよう自動調整 */
+    }
+}
+/* ==================== */
+/* 語りかけセクション */
+/* ==================== */
+.about-section {
+    width: 100%;
+    /* 上のセクション (info-section) との間を100px開ける */
+    margin-top: 6.25rem; /* 100px */
+}
+.about-inner {
+    max-width: 62.5rem; /* 1000px */
+    margin: 0 auto;
+    padding: 0 3.125rem; /* 左右 50px */
+    text-align: center;
+    position: relative;
+}
+/* --- 見出し (h2) --- */
+.about-heading {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem); /* フレキシブルなフォントサイズ */
+    font-weight: 700;
+    color: #6A5A50;
+    line-height: 1.5;
+    text-align: center;
+    margin-bottom: 2.5rem; /* 本文との間 */
+}
+/* --- 本文 (p) --- */
+.about-text {
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #6A5A50;
+    line-height: 2.2; /* 行間を広めに */
+    text-align: center;
+    max-width: 50rem; /* 本文の幅を制限して読みやすく */
+    margin: 0 auto;
+}
+/* --- 飾り画像 (左右の花) --- */
+.about-decor-left {
+    width: 10rem;
+    height: 10rem; 
+    background-image: url('../img/flower-deco-top.png'); /* 適切な花アイコンのパスを指定してください */
+    background-size: contain;
+    background-repeat: no-repeat;
+    position: absolute;
+    top: 0; 
+}
+.about-decor-right{
+    width: 10rem;
+    height: 10rem;
+    background-image: url('../img/flower-deco-bottom.png'); /* 適切な花アイコンのパスを指定してください */
+    background-size: contain;
+    background-repeat: no-repeat;
+    position: absolute;
+    top: 0; 
+}
+.about-decor-left {
+    left: 0;
+    /* 中央の見出しに対して少し上に配置を調整 */
+    top: -1rem; 
+}
+.about-decor-right {
+    right: 0;
+    /* 中央の見出しに対して少し上に配置を調整 */
+    top: 1rem; 
+}
+
+/* ================================= */
+/* 症状セクション (symptoms-section) */
+/* ================================= */
+.symptoms-section {
+    background-color: #fcfcfc; /* やや明るい背景色 */
+    width: 100%;
+    /* 上のセクション (about-section) との間を100px開ける */
+    margin-top: 6.25rem; /* 100px */
+    padding-bottom: 5rem; /* 下の余白 */
+}
+.symptoms-inner {
+    max-width: 87.5rem; /* 1400px (コンテンツ幅を広めに) */
+    margin: 0 auto;
+    padding: 0 3.125rem;
+    text-align: center;
+}
+/* --- セクション見出し (h2) --- */
+.symptoms-heading {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #6A5A50;
+    line-height: 1.5;
+    text-align: center;
+    margin-bottom: 3rem; 
+    padding-top: 3rem;
+}
+/* --- グリッドコンテナ --- */
+.symptoms-grid {
+    display: flex;
+    flex-wrap: wrap; /* 折り返しを許可 */
+    gap: 2rem 2.5rem; /* 上下の隙間 2rem, 左右の隙間 2.5rem */
+    justify-content: center; /* 中央揃え */
+}
+/* --- 各症状カテゴリの枠 --- */
+.symptom-category {
+    /* 3列表示を基本とする (1400px幅に対して) */
+    width: 21rem; /* 336px (固定幅を設定) */
+    background-color: #FCF9F2;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    text-align: left;
+    box-sizing: border-box;
+}
+/* --- カテゴリタイトル (h3) --- */
+.category-title {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #6A5A50;
+    text-align: center;
+    margin-bottom: 1rem;
+    border-bottom: 2px dashed #EAA32A; 
+    padding-bottom: 0.5rem;
+}
+/* --- イラスト/画像 --- */
+.category-image {
+    text-align: center;
+    margin-bottom: 1.25rem;
+}
+.category-image img {
+    /* カンプのイラストサイズに合わせて調整 */
+    width: auto;
+    max-height: 6rem; /* 96px */
+}
+/* --- 症状リスト --- */
+.symptom-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    font-size: 0.9375rem; /* 15px */
+    font-weight: 500;
+    color: #6A5A50;
+    line-height: 1.6;
+}
+.symptom-list li {
+    position: relative;
+    padding-left: 1rem;
+    margin-bottom: 0.5rem;
+}
+/* --- リストマーカー (カンプのオレンジの丸) --- */
+.symptom-list li::before {
+    content: "●";
+    color: #EAA32A; /* オレンジ色 */
+    font-size: 0.625rem; /* 10px */
+    position: absolute;
+    left: 0;
+    top: 0.3125rem; /* 5px */
+    line-height: 1;
+}
+
+/* ================================= */
+/* 当院の特徴セクション (feature-section) */
+/* ================================= */
+.feature-section {
+    background-color: #ffffff; 
+    width: 100%;
+    /* 上のセクション (symptoms-section) との間を100px開ける */
+    margin-top: 6.25rem; /* 100px */
+    padding-bottom: 5rem; /* 下の余白 */
+}
+.feature-inner {
+    max-width: 75rem; /* 1200px */
+    margin: 0 auto;
+    padding: 0 3.125rem;
+    text-align: center;
+}
+/* --- セクション見出し (h2) --- */
+.feature-heading {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #6A5A50;
+    line-height: 1.5;
+    text-align: center;
+    margin-bottom: 3.5rem; 
+}
+/* --- カードコンテナ (Flexboxで横並び) --- */
+.feature-cards-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem; /* カード間の隙間 */
+}
+/* --- 各特徴カード --- */
+.feature-card {
+    /* 3分割（隙間を考慮） */
+    width: 31%; 
+    background-color: #FCF9F2;
+    border-radius: 0.5rem;
+    padding: 0;
+    text-align: center;
+    box-sizing: border-box;
+    position: relative;
+}
+.feature-number {
+    position: absolute;
+    top: -1.2rem; 
+    left: 0;
+    transform: translateX(-30%);
+    width: 60px;
+    height: 60px;
+    background-image: url(../img/circular.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain; 
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 2rem; 
+    font-weight: 700;
+    color: #fff;
+    z-index: 10;
+}
+/* --- 画像エリア --- */
+.feature-image {
+    width: 100%;
+    height: 10rem; /* 画像の高さを固定 */
+    overflow: hidden;
+    /* 上部のみ角丸を適用 */
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+}
+.feature-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 画像をトリミングして領域全体を覆う */
+    display: block;
+}
+/* --- 特徴のタイトル (h3) --- */
+.feature-title {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1.125rem; /* 18px */
+    font-weight: 700;
+    color: #6A5A50;
+    line-height: 1.5;
+    margin: 2rem 1rem 1rem 1rem; /* 番号の分、上を広く */
+    padding-bottom: 0.75rem;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    /* カンプの破線 */
+    border-bottom: 2px dashed #EAA32A; 
+}
+/* --- 特徴の詳細 (p) --- */
+.feature-description {
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    font-size: 0.9375rem; /* 15px */
+    font-weight: 500;
+    color: #6A5A50;
+    line-height: 1.8;
+    margin: 0 1rem 1.5rem 1rem;
+    padding-bottom: 0.5rem;
+}
+
+/* =================== */
+/* ご挨拶セクション */
+/* =================== */
+.greeting-section {
+    background-color: #FCF9F2; 
+    width: 100%;
+    margin-top: 6.25rem; /* 100px */
+    padding: 3.5rem 0 7rem 0; /* 下のパディングを少し広げる */
+}
+.greeting-heading {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1.875rem; 
+    font-weight: 700;
+    color: #6A5A50;
+    line-height: 1.5;
+    text-align: center;
+    margin-bottom: 5rem; 
+}
+.greeting-content {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 5rem;
+    max-width: 62.5rem; 
+    margin: 0 auto;
+}
+.director-photo {
+    flex-shrink: 0;
+    width: 240px;
+    border-radius: 0.5rem;
+}
+.director-photo img {
+    width: 100%;
+    height: 288px;
+    object-fit: cover; 
+    display: block;
+    background-color: #fff;
+    padding: 0.8rem;
+    border-radius: 0.5rem;
+}
+
+/* 院長名のスタイルを追加 */
+.doctor-name {
+    margin-top: 1.5rem;
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #6A5A50;
+    letter-spacing: 0.1rem;
+    text-align: center;
+}
+.greeting-text-area {
+    flex: 1;
+    text-align: left;
+}
+
+/* --- メッセージタイトル (h3: 理想形に合わせて装飾変更) --- */
+.message-title {
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.8;
+    margin-top: 0;
+    margin-bottom: 2.5rem;
+    color: #5D7038;
+}
+.message {
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    font-size: 1rem; 
+    font-weight: 500;
+    color: #6A5A50;
+    line-height: 2.2; 
+}
+/* =============================== */
+/* 当院の概要/アクセスセクション  */
+/* =============================== */
+.access-section {
+    background-color: #ffffff; 
+    width: 100%;
+    margin-top: 6.25rem; /* 100px */
+    padding-bottom: 5rem; /* 下の余白 */
+}
+.access-inner {
+    max-width: 75rem; /* 1200px */
+    margin: 0 auto;
+    padding: 0 3.125rem;
+}
+.clinic-info-container {
+    display: flex;
+    align-items: flex-start;
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+}
+.clinic-info-details {
+    width: 35%; 
+    flex-shrink: 0;
+    text-align: left;
+}
+.clinic-logo-image img {
+    width: 100%;         
+    max-width: 18.75rem;  
+    height: auto;
+}
+.overview-logo-info {
+    display: block;   
+    margin-bottom: 2rem;      
+}
+.info-list {
+    margin: 0;
+    padding: 0;
+}
+.info-list dt {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #6A5A50;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px dashed #EAA32A; /* オレンジの破線 */
+    width: 80%; /* 線の長さを調整 */
+}
+.info-list dd {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #6A5A50;
+    line-height: 1.8;
+    margin-left: 0;
+    margin-bottom: 0.625rem;
+}
+/* --- アクセス・詳細を見るボタン --- */
+.clinic-info-details .button-area {
+    margin-top: 3rem;
+}
+/* --- 2. 地図と外観写真（右側） --- */
+.clinic-visuals {
+    width: 60%; 
+    display: flex;
+    gap: 2rem; /* 地図と写真の隙間 */
+}
+.map-container {
+    width: 55%; 
+    flex-shrink: 0;
+}
+.map-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0.5rem; 
+    margin-top: 6.25rem;
+}
+.building-photo {
+    width: 45%; 
+    flex-shrink: 0;
+}
+.building-photo img {
+    width: 125%;
+    height: auto;
+    display: block;
+    border-radius: 0.5rem;
+    margin-top: 6.25rem;
+}
+/* ================= */
+/* Web予約 追従バナー */
+/* ================= */
+.fixed-reservation-container {
+    position: fixed;
+    right: 30px;
+    bottom: 180px;
+    z-index: 1000;
+}
+.reservation-main-circle {
+    width: 160px; 
+    height: 160px;
+    background-image: url(../img/main-circular.png);
+    background-color: transparent; 
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    transition: opacity 0.3s ease;
+}
+.fixed-reservation-container:hover .reservation-main-circle {
+    opacity: 0.8;
+}
+.reservation-sub-circle {
+    position: absolute;
+    top: -5px;
+    left: -10px;
+    width: 65px;
+    height: 65px;
+    background-color: transparent;
+    background-image: url(../img/sub-circular.png); 
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+/* ホバー時にアニメーションを発動 */
+.fixed-reservation-container:hover .reservation-sub-circle {
+    animation: wobble 0.5s ease infinite; /* 0.5秒周期で無限に揺れる */
+}
+/* 左右に揺れる動きの定義 */
+@keyframes wobble {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    50% { transform: rotate(10deg); }
+    75% { transform: rotate(-5deg); }
+    100% { transform: rotate(0deg); }
+}
+/* リンク全体 */
+.reservation-link-block {
+    display: block;
+    position: relative; /* 子要素の基準にする */
+    text-decoration: none;
+    color: #fff;
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+}
+.res-calendar-img {
+    width: 35px; 
+    height: auto;
+    margin-bottom: 10px;
+}
+.res-text-group {
+    text-align: center;
+    line-height: 1.2;
+}
+.res-text-large {
+    font-size: 1.5rem; 
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+.res-text-medium {
+    font-size: 1rem;
+   
+}
+.reservation-sub-circle p {
+    font-size: 0.75rem; 
+    font-weight: 700;
+    line-height: 1.2;
+    color: #EAA32A;
+    margin: 0;
+}
+/* ===================== */
+/* ページトップに戻す */
+/* ===================== */
+#page-top {
+    position: fixed; /* aタグではなくdivに固定を持たせる */
+    right: 2vw;
+    bottom: 1vw;
+    z-index: 1000;
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.5s ease;
+}
+#back-to-top-button {
+    cursor: pointer;
+    display: block;
+}
+#back-to-top-button img {
+    width: 80px; 
+    max-width: 8vw;
+    height: auto;
+}
+/* スクロール時に出現するためのコード */
+.fixed-reservation-container {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.5s ease;
+}
+/* トップビューでは隠す設定 */
+.fixed-reservation-container.is-hidden,
+#page-top.is-hidden {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    transform: translateY(20px) !important;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .fixed-reservation-banner {
+        width: 100px; /* スマホでも存在感を出す */
+        height: 100px;
+        right: 20px;
+        bottom: 130px; /* 木のボタンとの距離 */
+    }
+
+    .reservation-main-text {
+        font-size: 1.1rem;
+    }
+
+    .reservation-sub-text {
+        font-size: 0.65rem;
+    }
+
+    /* Page Topボタン（木のボタン）もスマホで見やすく調整 */
+    #back-to-top-button img {
+        width: 80px !important;
+    }
+}
+/* ===================== */
+/* フッターセクション */
+/* ===================== */
+.footer {
+	background-image: url('../img/footer-image.png'); 
+	background-size: cover; 
+	background-position: center center;
+	background-repeat: no-repeat;
+	height: 15.625rem;
+    margin-top: 10rem;
+	padding: 3.75rem 0 8.75rem; 
+	width: 100%;
+	flex-shrink: 0; 
+	box-sizing: border-box;
+    display: flex; 
+    align-items: center;
+}
+.footer-inner {
+	max-width: 87.5rem; 
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	padding: 0 1.5rem;
+}
+.footer-logo-info {
+    width: 100%;
+    margin-bottom: 2rem;
+	display: flex;
+	justify-content: center;
+}
+.footer-logo-link {
+    display: block;
+    max-width: 380px; 
+    width: 80%; 
+}
+.footer-logo-link img{
+    width: 100%;
+    height: auto; 
+    display: block;
+}
+.footer-nav {
+	margin-bottom: 1.5vw;
+}
+.footer-nav .nav-list {
+	display: flex;
+	flex-wrap: wrap; 
+	justify-content: center;
+	gap: 1.5vw;
+	list-style: none;
+	padding: 0;
+}
+.footer-nav .nav-item a {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+	font-size: 1rem;
+	font-weight: 700;
+	color: #6A5A50; /* 暗い文字色で読みやすく */
+	text-decoration: none;
+}
+.footer-nav .nav-item a:hover {
+	color: #EAA32A; 
+	opacity: 0.9;
+}
+/*  著作権表記  */
+.copyright {
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+	font-size: 0.75rem;
+	font-weight: 700;
+	color: #6A5A50;
+}
+
+@media (max-width: 768px) {
+    .footer {
+        min-height: 200px;
+        padding: 2rem 0;
+    }
+    .footer-logo-link {
+        max-width: 250px; /* スマホでは少し小さく */
+    }
+    .footer-nav .nav-list {
+        gap: 1rem;
+    }
+    .footer-nav .nav-item a {
+        font-size: 0.85rem;
+    }
+}
+
+/* ===================== */
+/* クリニック紹介ページ */
+/* ===================== */
+
+/* 下層ページのトップビュー */
+.top-view-hero {
+    display: block; 
+    background-image: url('../img/kasou-top-view.png');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    
+    height: 50vw;
+    min-height: 300px;
+    max-height: 700px;
+    
+    position: relative; 
+    z-index: 1;
+    overflow: hidden; 
+}
+.top-view-hero::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 400px;
+    background-image: url('../img/wave.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+}
+.top-view-hero::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1200px; 
+    height: 300px;
+    background-image: url('../img/character-illustration.png');
+    background-size: contain;
+    background-position: bottom center;
+    background-repeat: no-repeat;
+    z-index: 0;
+}
+/* タイトル */
+.top-view-title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* 完全に中央へ */
+    
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-weight: 700;
+    font-size: 2rem; 
+    color: #fff; 
+    letter-spacing: 0.1em;
+    margin: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 2;
+}
+
+/* ===================== */
+/* クリニック紹介ページ */
+/* ===================== */
+
+
+/* 導入メッセージセクション  */
+.introduction-text {
+    font-size: 1.125rem;
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    line-height: 2;
+    font-weight: 500;
+    color: #6A5A50;
+    letter-spacing: 0.05em;
+    text-align: center;
+    margin: 12.5rem 0 6.25rem;
+}
+.feature-header-box {
+    background-color: #FCF9F2; 
+    padding: 60px 0;
+    margin: 0 auto 5rem auto; 
+    max-width: none; 
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 20%; 
+}
+.feature-number-second {
+    width: 60px;
+    height: 60px;
+     background-image: url(../img/circular.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain; 
+    background-color: transparent;
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+.feature-title-box {
+    margin-left: 30px;
+    line-height: 1.2;
+}
+
+.feature-sub-title {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 0.9375rem;
+    color: #6A5A50;
+    font-weight: 500;
+    line-height: 1.7em;
+}
+.feature-main-title {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1.625rem;
+    font-weight: 700;
+    color: #6A5A50;
+}
+.feature-content-box {
+    display: flex;
+    align-items: center;
+    max-width: 900px; /* カンプに合わせて、containerより少し狭い幅を設定 */
+    margin: 0 auto 5rem auto; /* 上下は80px、左右はautoで中央寄せ */
+}
+
+/* テキスト左、画像右のレイアウト */
+.layout-text-left {
+    flex-direction: row;
+    gap: 50px; /* テキストと画像の間隔 */
+}
+
+.text-area {
+    flex-basis: 50%;
+    padding-right: 30px;
+    text-align: left;
+}
+
+.image-area {
+    flex-basis: 50%;
+    overflow: hidden;
+}
+
+.content-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+}
+
+/* テキストスタイリング */
+.content-heading {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #6A5A50;
+    margin-bottom: 25px;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px dashed #F0C69A;
+    white-space: nowrap;
+}
+.content-text {
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #6A5A50;
+    white-space: nowrap;
+}
+
+
+
+/* ================ */
+/* 診察案内ページ */
+/* ================ */
+/* うつ病 */
+.clinic-info-section {
+    /* 上のセクションとの間隔 200px (12.5rem) */
+    padding-top: 12.5rem; 
+    /* ページの左右に適切な余白を持たせる */
+    padding-left: 1rem;
+    padding-right: 1rem;
+    /* ページ全体の中央に配置するための最大幅を設定 (任意) */
+    max-width: 56.25rem; 
+    margin-left: auto;
+    margin-right: auto;
+}
+/* -------------------------------------- */
+/* カード全体のスタイル */
+/* -------------------------------------- */
+.disorder-card {
+    /* カンプの境界線の色と太さを指定 */
+    border: 0.25rem solid #FFB800; /* 4px (0.25rem)のオレンジ色のボーダー */
+    border-radius: 0.5rem; /* 角を丸くする */
+    padding: 1.5rem 2rem; /* 上下のパディング: 40px (2.5rem), 左右のパディング: 48px (3rem) */
+    display: flex; /* Flexboxで中身を左右に配置 */
+    flex-wrap: wrap; /* 画面幅が狭い場合は折り返す */
+    gap: 2rem; /* 要素間の隙間 */
+    align-items: center;
+    background-color: #ffffff; /* 背景色 */
+}
+/* -------------------------------------- */
+/* 左側 (アイコン・タイトル・テキスト) */
+/* -------------------------------------- */
+.disorder-content-left {
+    /* リンクボタン群が右に配置されるよう、幅を調整 */
+    flex: 1 1 55%; /* 柔軟に伸び、55%のベース幅を持つ */
+    min-width: 18.75rem; /* 最小幅を300px程度に設定 */
+    display: flex; /* 子要素を横並びにする */
+    flex-wrap: wrap; /* 画面が狭くなったら折り返す */
+}
+/* アイコンとタイトルを横並びのグループと見なし、その下に説明文が来るように調整 */
+.disorder-content-left > .disorder-icon-box,
+.disorder-content-left > .disorder-title {
+    /* flexコンテナの子要素として扱う */
+    margin-bottom: 0; /* 元々あったマージンをリセット */
+}
+.disorder-icon-box {
+    width: 6.25rem; /* 100px */
+    height: 6.25rem; /* 100px */
+    margin-right: 1.5rem; /* カンプの見た目に合わせて調整 (例: 24px) */
+}
+/* <img> タグ自体にサイズを適用し、ボックス内に収める */
+.disorder-icon-img {
+    width: 100%;
+    height: 100%;
+    /* 画像が親ボックス内でオブジェクトフィットするように指定（任意） */
+    object-fit: contain; 
+}
+.disorder-title {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1.625rem; 
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    color: #6A5A50;
+    margin-top: 0;
+    align-self: center;
+}
+.disorder-description {
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    font-size: 1rem; /* 18px */
+    line-height: 2; /* 行間 */
+    color: #6A5A50;
+    margin: 1.5rem 0 0 0;
+    width: 100%;
+}
+/* -------------------------------------- */
+/* 右側 (リンクボタン群) */
+/* -------------------------------------- */
+.disorder-links-right {
+    display: flex;
+    flex-direction: column; /* 縦に並べる */
+    gap: 1rem; /* ボタン間の隙間 16px */
+    /* カンプ通りに右端に配置し、適切な幅を確保 */
+    flex: 0 0 20rem; /* 伸び縮みせず、固定幅 320px */
+    max-width: 100%; /* 親要素を超えないように */
+}
+.disorder-link-button {
+    display: block; /* ブロック要素にして全体をクリック可能に */
+    text-align: center;
+    padding: 1.25rem 1rem; /* 上下 20px, 左右 16px */
+    background-color: #F7F5EE; /* 薄いベージュの背景色 */
+    color: #6A5A50;
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1.125rem; 
+    font-weight: bold;
+    text-decoration: none; /* 下線を消す */
+    border-radius: 0.5rem; /* 角を丸くする */
+    transition: background-color 0.3s; /* ホバーエフェクト用 */
+}
+.disorder-link-button:hover {
+    background-color: #e0ddd7; /* ホバー時の色 (少し濃くする) */
+}
+/* 適応障害以降 */
+.clinic-info-section-second {
+    /* 上のセクションとの間隔 200px (12.5rem) */
+    padding-top: 5rem; 
+    /* ページの左右に適切な余白を持たせる */
+    padding-left: 1rem;
+    padding-right: 1rem;
+    /* ページ全体の中央に配置するための最大幅を設定 (任意) */
+    max-width: 56.25rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* ===================== */
+/* アクセス */
+/* ===================== */
+/* アクセス/Google Maps埋め込みセクション */
+#access .access-map {
+    /* 上のセクションとの間に200pxの余白を設定 (この部分は固定値で実装) */
+    margin-top: 12.5rem;
+    
+    /* マップの最大幅を制限し、中央に配置 */
+    /* PCでの最大幅を1000pxに設定しつつ、画面幅の90%を確保（フレキシブルな設定） */
+    max-width: 62.5rem; 
+    width: 90vw; /* ビューポート幅の90%を使用 */
+    
+    margin-left: auto;
+    margin-right: auto;
+}
+/* マップを囲むコンテナ */
+#access .map-container {
+    /* レスポンシブにアスペクト比（幅:高さ）を保つためのテクニック */
+    position: relative;
+    width: 100%; /* 親要素 (#access-map) の幅100% */
+    /* padding-top を使って高さを定義します。 
+       例: 幅100%に対して、高さが幅の50%になるように設定 (比率 2:1) */
+    padding-top: 50%; 
+    /* 必要に応じてシャドウを追加: box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); */
+}
+/* 埋め込みiFrameのスタイル */
+.map-container iframe {
+    /* コンテナの全幅・全高に広げる */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* ボーダーをなくす */
+    border: 0;
+}
+/* 交通アクセスセクション */
+#transport-access {
+    /* 上のセクションとの間に100pxの余白を設定 */
+    margin-top: 100px;
+    /* セクションの最大幅を制限し、中央に配置 */
+    max-width: 900px; /* PC表示での最大幅 */
+    width: 90vw; /* ビューポート幅の90%を使用（フレキシブル） */
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 20px; /* 左右の余白 */
+}
+/* 電車とバスを横並びにするコンテナ */
+.public-transport-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px; /* 要素間の隙間 */
+    margin-bottom: 50px; /* 車の案内との間隔 */
+}
+/* 各アクセス詳細（電車、バス） */
+.access-detail {
+    flex: 1 1 45%; /* Flex Grow: 1, Flex Shrink: 1, Basis: 45% (2要素が横並びになるように) */
+}
+/* アクセスタイトル（h3） */
+.access-title {
+    display: flex;
+    align-items: center;
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1.5rem;
+    color: #EAA32A; 
+    border-bottom: 2px dashed #EAA32A; /* 破線ボーダー */
+    padding-bottom: 5px;
+    margin-bottom: 1.5rem;
+    font-weight: bold;
+}
+.access-icon {
+    /* アイコン画像のサイズを指定 (カンプに合わせて調整してください) */
+    height: 1.8rem; /* 高さでサイズを固定 */
+    width: auto;
+    object-fit: contain; /* 画像の比率を維持 */
+    margin-right: 15px;
+}
+/* 交通手段の線名（点線下線がある部分） */
+.transport-line {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+/* 交通ルート（詳細） */
+.transport-route {
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    font-size: 1rem;
+    margin-top: 0;
+}
+/* 点線の下線風CSS */
+/* 実際には背景や疑似要素で表現することが多いですが、ここではシンプルな方法 */
+.dotted-underline {
+    /* 下線として見えるように、padding-bottomとborder-bottomを使用 */
+    margin-bottom: 1rem;
+}
+/* お車でお越しの方（駐車場情報） */
+.car-access {
+    margin-top: 50px;
+}
+/* 駐車場詳細コンテナ（画像とテキストを横並びにする） */
+.parking-details {
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    display: flex;
+    gap: 30px;
+    align-items: center; /* 上端を揃える */
+}
+/* 駐車場画像 */
+.parking-image {
+    /* 画像の幅を親要素に対してフレキシブルに設定 */
+    width: 40%; 
+    height: auto;
+    object-fit: cover;
+}
+/* 駐車場テキスト */
+.parking-text {
+    width: 60%;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+
+/* ===================== */
+/* はじめての方へページ */
+/* ===================== */
+.first-examination-message{
+    margin: 12.5rem 0 6.25rem;
+    width: 100%;
+}
+.message-container {
+    max-width: 56.25rem;
+    margin: 0 auto; 
+    padding: 0 4vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    text-align: center;
+}
+.message-heading {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 2rem; 
+    font-weight: 700;
+    line-height: 1.8;
+    color: #6A5A50;
+    margin-bottom: 2rem;
+}
+.message-body {
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    font-size: 1.125rem; 
+    line-height: 2.2;
+    color: #6A5A50; 
+    font-weight: 500;
+    text-align: center;
+}
+.message-heading p,
+.message-body p {
+    margin: 0;
+    display: inline-block; 
+    text-align: center;
+}
+/* ご予約～診療の流れセクション */
+.reservation-flow {
+    max-width: 68.75rem;
+    margin: 0 auto 100px;
+    padding: 0 4vw;
+}
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1.625rem;
+    font-weight: 700;
+    color: #6A5A50;
+    margin-bottom: 60px;
+}
+.section-title .icon-bird {
+    width: 50px;
+    height: 50px;
+    margin-right: 15px;
+}
+.flow-step {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 100px;
+    padding-bottom: 120px;
+    min-height: 250px;
+}
+.flow-text {
+    flex: 1;
+    position: relative;
+    padding-left: 85px; /* 番号(60px) + 余白(25px) */
+    max-width: 550px;
+}
+.step-indicator {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    min-height: 60px;
+}
+.step-number {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background-image: url('../img/circular.png');
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 50%;
+    z-index: 10;
+}
+.step-indicator h3 {
+    margin: 0;
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1.5rem;
+    color: #6A5A50;
+    font-weight: 700;
+}
+.flow-step:not(.is-final) .flow-text::after {
+    content: "";
+    position: absolute;
+    top: 60px;
+    left: 30px; 
+    width: 2px;
+    height: calc(100% + 120px); 
+    border-left: 2px dashed #EAA32A;
+    z-index: 1;
+}
+.step-desc {
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #6A5A50;
+}
+.step-note {
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.75;
+    color: #666;
+}
+.feature-tags {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.tag-orange {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+    background-image: url('../img/orange.png');
+    background-size: cover;
+    color: #fff;
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-align: center;
+    line-height: 1.3;
+    border-radius: 50%; /* 正円にする場合 */
+}
+.info-alert-box {
+    background-image: url('../img/orange.png');
+    background-size: cover;
+    background-position: center;
+    padding: 20px;
+    border-radius: 10px;
+    color: #fff;
+    margin-bottom: 20px;
+    white-space: nowrap;
+}
+.alert-title {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1rem;
+    display: block;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+}
+.info-alert-box p{
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    font-size: 0.875rem;
+    text-align: center;
+    line-height: 1.75;
+}
+.small-text {
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    font-size: 0.875rem;
+    display: block;
+    margin-top: 5px;
+}
+.belongings-section {
+    margin-top: 20px;
+}
+.belongings-title {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: #6A5A50;
+    margin-bottom: 10px; /* タイトルの下の余白 */
+}
+.belongings-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.belongings-list li {
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    font-size: 1rem;
+    color: #6A5A50;
+    position: relative;
+    padding-left: 1.5em; /* 中黒のスペースを確保 */
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+.belongings-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5em; /* 文頭の高さに合わせる調整 */
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background-color: #EAA32A; /* オレンジ色 */
+    border-radius: 50%; /* 丸くする */
+}
+.optional-label {
+    color: #EAA32A;
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin: 15px 0 10px 0; /* 前後の間隔を調整 */
+}
+.flow-image {
+    flex: 0 0 400px;
+    max-width: 400px;
+    align-self: center;
+    border-radius: 15px;
+    overflow: hidden;
+}
+.flow-image img {
+    width: 100%;
+    height: 250px;
+    display: block;
+    object-fit: cover;
+}
+.visit-cost-container {
+    margin-top: 100px;
+}
+.cost-card {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    background-color: #FCF9F2;
+    padding: 30px;
+    border-radius: 15px;
+}
+.cost-image {
+    flex: 0 0 250px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.cost-image img {
+    width: 100%;
+    display: block;
+}
+.main-desc{
+    font-size: 1rem;
+    color: #6A5A50;
+}
+.cost-info strong {
+    font-size: 1.125rem;
+    letter-spacing: 0.08em;
+    color: #EAA32A;
+}
+.sub-desc {
+    font-size: 0.85rem;
+    color: #888;
+    margin-top: 10px;
+}
+
+/* =================== */
+/* よくある質問ページ */
+/* =================== */
+#question .introduction-text {
+    /* フォントサイズをフレキシブルに（vwとremの併用） */
+    font-size: 1.125rem;
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    /* 文字の見た目の調整 */
+    line-height: 2;
+    font-weight: 500;
+    color: #6A5A50; 
+    letter-spacing: 0.05em;
+    text-align: center;
+    margin-top: 12.5rem;
+    margin-bottom: 6.25rem;
+}
+/* --- 全体レイアウト --- */
+.faq-section {
+    margin: 0px auto 5rem;
+    width: 90%;
+    max-width: 50rem; 
+}
+/* --- タイトル (鳥アイコンと「はじめての方へ」) --- */
+.faq-header {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+/* 画像アイコン用のスタイル */
+.faq-icon-img {
+    width: 40px; 
+    height: auto;
+    /* カンプのアイコンが水色（#87ceebに近い色）であればそのまま */
+}
+.faq-title {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #6A5A50; 
+    margin-top: 10px;
+}
+/* --- 質問リスト --- */
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; 
+}
+/* 質問項目一つひとつ */
+.faq-item {
+    background-color: #FCF9F2; 
+    border-radius: 12px; 
+    overflow: hidden; 
+    border: none; /* 他のCSSの影響でボーダーが出ていれば消す */
+}
+/* 質問 (クリックできる部分) */
+.faq-question {
+    display: flex;
+    align-items: center;
+    padding: 1.25rem 1.5rem; 
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border-bottom: 1px solid transparent; 
+}
+/* ホバー時や開閉時の背景色変化は、カンプに倣って透明のまま */
+.faq-question:hover {
+    background-color: transparent; 
+}
+/* --- Qマーク (カンプの薄いオレンジの円) --- */
+.faq-q-mark {
+    background-color: #f6d89e; 
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    color: #fff; 
+    font-weight: 700;
+    border-radius: 50%; 
+    width: 38px; /* サイズを調整 */
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem; 
+    flex-shrink: 0; 
+    margin-right: 18px; /* Qマークとテキストの間のスペース */
+}
+/* 質問文 */
+.faq-text {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    flex-grow: 1;
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: #6A5A50; 
+}
+/* --- 矢印アイコン (カンプのオレンジ色) --- */
+.faq-arrow {
+    width: 0.5rem; 
+    height: 0.5rem;
+    /* 修正点: 線の色と太さをカンプのオレンジ色に合わせる */
+    border: 3px solid #ff8c00; 
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg); 
+    margin-left: 20px;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+}
+/* 質問が開いているときの矢印 */
+.faq-question.is-open .faq-arrow {
+    transform: rotate(-135deg); 
+}
+/* 質問が開いているときの区切り線はカンプに無いため削除 */
+.faq-question.is-open {
+    border-bottom: 1px solid transparent; 
+}
+/* --- 回答部分 --- */
+.faq-answer {
+    max-height: 0; 
+    overflow: hidden;
+    transition: max-height 0.3s ease-out; 
+}
+/* 回答のテキスト部分 - Qマークとの位置合わせを再調整 */
+.faq-answer-content {
+    /* Qマークのサイズとマージンを考慮して左パディングを設定 (例: 1.5rem + Qマークの幅/2 くらい) */
+    padding: 0 1.5rem 1.5rem 70px; 
+}
+.faq-answer-content p {
+    margin: 0;
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #8D8076; 
+}
+
+
+/* =============== */
+/* Web予約ページ */
+/* =============== */
+#reservation {
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #6A5A50;
+}
+#reservation a {
+    text-decoration: none;
+    color: inherit;
+}
+#reservation .main-content {
+    display: block;
+    max-width: 62.5rem; /* PCでの最大幅 */
+    width: 96%; /* スマホでの横幅を確保しつつ、両端に余白 */
+    margin: 0 auto;
+    padding-bottom: 3rem; /* フッターとの間隔 */
+}
+#reservation .section {
+    margin-top: 2rem; 
+}
+#reservation .header-logo-info{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2.5rem 0 1.5rem;
+}
+#reservation .page-title-area {
+    padding: 1.5rem 0;
+    text-align: center;
+    background-image: url('../img/orange.png');
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    margin-bottom: 1rem;
+}
+#reservation .page-title-area h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+}
+#reservation .section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #6A5A50;
+    margin: 0 auto 1.5rem;
+    padding: 0 0 0.5rem 0; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px dashed #EAA32A;
+    width: fit-content; 
+    max-width: 90%;    
+}
+#reservation .section-title span {
+    padding: 0 0.8rem;  
+    display: inline-block;
+}
+#reservation .section-title::before,
+#reservation .section-title::after {
+    content: "";
+    display: block; 
+    width: 2.5rem;
+    height: 2.5rem;
+    background-image: url('../img/flower-deco.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    flex-shrink: 0;
+}
+
+#reservation .menu-list {
+    display: flex;
+    flex-direction: column; /* 縦に並べる */
+    gap: 0.8rem; /* ボタン間の間隔 */
+}
+#reservation .menu-button {
+    display: block; /* リンクをブロック要素にし、幅いっぱいに */
+    width: 100%;
+    padding: 1rem 1.5rem;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 2rem; /* 角丸を大きく */
+    transition: background-color 0.2s;
+    
+    /* 基本ボタンのスタイル */
+    background-color: #fff;
+    border: 1px solid #ccc;
+    color: #6A5A50;
+}
+#reservation .menu-button:hover {
+    opacity: 0.9;
+}
+#reservation .menu-button--primary {
+    background-image: url('../img/orange.png');
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    border: none;
+}
+#reservation .schedule-area {
+    margin-top: 2rem; 
+    text-align: center;
+}
+.reservation-schedule-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #6A5A50;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+.reservation-schedule-heading .icon-bird {
+    width: 2.75rem;
+    height: 2.75rem;
+    vertical-align: middle;
+    margin-right: 0.5em;
+}
+#reservation .schedule-table-wrapper {
+    background-color: #fff;
+    border-radius: 0.5rem;
+    overflow-x: auto; 
+    margin: 0 auto;
+    max-width: 100%;
+    max-width: 900px;
+}
+#reservation .schedule-table {
+    width: 100%;
+    border-collapse: collapse; /* 罫線を一本にする */
+    font-size: 0.95rem;
+    table-layout: fixed;
+}
+#reservation .schedule-table thead {
+    background-image: url('../img/orange.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+#reservation .schedule-table thead th {
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    color: #fff;
+    font-weight: 700;
+    padding: 0.7rem 0.2rem;
+    text-align: center;
+}
+#reservation .schedule-table td {
+    padding: 0.8rem 0.2rem;
+    text-align: center;
+    vertical-align: middle;
+}
+#reservation .schedule-table .time-cell-am,
+#reservation .schedule-table .time-cell-pm {
+	background-color: #fcf9f2; 
+	font-family: "fot-tsukuardgothic-std", sans-serif;
+	font-weight: 700;
+	color: #6A5A50;
+	font-size: 0.9rem;
+	width: 25%; 
+}
+#reservation .top-page-schedule .schedule-table th:not(.time-header),
+#reservation .top-page-schedule .schedule-table td:not([class*="time-cell"]) {
+    width: 10.7%;
+}
+#reservation .schedule-table th:not(.time-header),
+#reservation .schedule-table td:not([class*="time-cell"]) {
+	width: 10.7%; 
+}
+#reservation .mark {
+    display: inline-block;
+    font-family: "fot-tsukuardgothic-std", sans-serif;
+    font-size: 1.1rem; 
+    font-weight: 700;
+}
+#reservation .mark.circle {
+    color: #EAA32A; 
+}
+#reservation .mark.slash {
+    color: #999; 
+    font-size: 1rem;
+}
+#reservation .schedule-note {
+    font-size: 0.9rem;
+    color: #6A5A50;
+    font-family: "游ゴシック体", "游ゴシック", "Yu Gothic", sans-serif;
+    font-weight: 500;
+    margin-top: 1rem;
+    text-align: center;
+}
+#reservation .disclaimer-area {
+    text-align: center;
+}
+#reservation .disclaimer-button {
+    display: inline-block;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #fff;
+    background-image: url('../img/orange.png');
+    background-size: cover;
+    background-position: center;
+    border-radius: 0.25rem;
+    transition: background-color 0.2s;
+    margin-top: 1rem;
+}
+#reservation .disclaimer-button:hover {
+    opacity: 0.9;
+}
+
+

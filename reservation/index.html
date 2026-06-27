@@ -1,0 +1,110 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Web予約ページ｜こころばの森診療所</title>
+<!-- ファビコン -->
+<link rel="icon" type="image/x-icon" href="../img/logo-icon.png">
+<!-- フォント -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New&family=Zen+Maru+Gothic&family=M+PLUS+1p:wght@100;300;400;500;700;800;900&display=swap" rel="stylesheet">
+<!-- FOT-筑紫A丸ゴシックのフォント -->
+<script>
+  (function(d) {
+    var config = {
+      kitId: 'efa6exg',
+      scriptTimeout: 3000,
+      async: true
+    },
+    h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+  })(document);
+</script>
+<!-- スタイルシート -->
+<link href="../css/reset.css" rel="stylesheet">
+<link href="../css/style.css" rel="stylesheet">
+<!--jQuery本体-->
+<script src="js/jquery-1.11.2.min.js"></script>
+<!--ready関数-->
+<script>
+$(function(){
+
+});
+</script>
+
+</head>
+<body id="reservation">
+    <header>
+        <div class="header-logo-info">
+            <div class="logo-image">
+                <a href="../index.html">
+                    <img src="../img/logo.png" alt="こころばの森診療所のロゴ" width="80" height="80">
+                </a>
+            </div>
+        </div>
+    </header> 
+
+    <main class="main-content">
+        <div class="page-title-area">
+            <h1>Web予約ページ</h1>
+        </div>
+
+        <section class="section menu-area">
+            <h2 class="section-title"><span>メニュー</span></h2>
+            <div class="menu-list">
+                <a href="#" class="menu-button menu-button--primary">初診予約</a>
+                <a href="#" class="menu-button menu-button--primary">再診予約</a>
+                <a href="#" class="menu-button">予約を確認する</a>
+                <a href="#" class="menu-button">予約を変更する</a>
+                <a href="#" class="menu-button">予約をキャンセルする</a>
+                <a href="#" class="menu-button">メールアドレスを登録・変更する</a>
+                <a href="#" class="menu-button">お知らせ設定を変更する</a>
+            </div>
+        </section>
+
+        <section class="section schedule-area">
+            <h2 class="reservation-schedule-heading">
+                <img src="../img/bird-icon.png" alt="鳥のアイコン" class="icon-bird"> 
+                診療時間【完全予約制】
+            </h2>
+            <div class="schedule-table-wrapper">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th class="time-header">診療時間</th>
+                            <th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th><th>日</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-cell-am">9:00~13:00</td>
+                            <td><span class="mark circle">〇</span></td>
+                            <td><span class="mark circle">〇</span></td>
+                            <td><span class="mark slash">／</span></td>
+                            <td><span class="mark circle">〇</span></td>
+                            <td><span class="mark circle">〇</span></td>
+                            <td><span class="mark circle">〇</span></td>
+                            <td><span class="mark slash">／</span></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell-pm">15:00~19:00</td>
+                            <td><span class="mark circle">〇</span></td>
+                            <td><span class="mark circle">〇</span></td>
+                            <td><span class="mark slash">／</span></td>
+                            <td><span class="mark circle">〇</span></td>
+                            <td><span class="mark circle">〇</span></td>
+                            <td><span class="mark slash">／</span></td>
+                            <td><span class="mark slash">／</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="schedule-note">※ご予約のうえご来院ください。</p>
+        </section>
+
+        <section class="section disclaimer-area">
+            <a href="#" class="disclaimer-button">免責事項</a>
+        </section>
+    </main> 
+</body>
+</html>
